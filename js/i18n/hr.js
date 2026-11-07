@@ -39,6 +39,7 @@ export default {
   "ev.full": "Popunjeno",
   "ev.none": "Uskoro ćemo objaviti sljedeći datum.",
   "ev.error": "Događaj se nije mogao učitati",
+  "ev.unreachable": "Trenutačno se ne možemo povezati s klubom. Provjeri vezu (probaj mobilne podatke ili drugi Wi-Fi) i pokušaj ponovno.",
   "ev.noTicket": "Ne treba ulaznica: kad dođeš, reci svoje ime.",
   "ticket.eyebrow": "Besplatan ulaz",
   "ticket.sub": "Besplatno · ograničen broj mjesta",

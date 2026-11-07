@@ -39,6 +39,7 @@ export default {
   "ev.full": "Fully booked",
   "ev.none": "We'll announce the next date very soon.",
   "ev.error": "Couldn't load the event",
+  "ev.unreachable": "We can't reach the club right now. Check your connection (try mobile data or another Wi-Fi) and try again.",
   "ev.noTicket": "No ticket needed: just give your name when you arrive.",
   "ticket.eyebrow": "Free entry",
   "ticket.sub": "Free · limited spots",

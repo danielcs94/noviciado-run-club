@@ -8,6 +8,7 @@ import { currentAccount, forgetAccount, memberToken, saveSession, savedCard } fr
 const $ = (sel) => document.querySelector(sel);
 let event = null;      // próximo evento (o null si no hay)
 let routeMap = null;
+let loadFailed = false; // la última carga del evento no llegó a la API
 
 // ---------- Evento ----------
 async function loadEvent() {
@@ -17,9 +18,13 @@ async function loadEvent() {
     if (!res.ok) throw new Error(res.status);
     event = await res.json();
   } catch {
+    // Sin conexión con la API (red que la bloquea, wifi con portal, etc.): el botón sigue activo y,
+    // al tocarlo, se reintenta y se avisa en vez de no hacer nada.
+    loadFailed = true;
     $("#left").textContent = t("ev.error");
     return;
   }
+  loadFailed = false;
   renderEvent();
   renderRoute();
   buildQuiz();
@@ -223,10 +228,37 @@ function setStep(n) {
   if (n === 2) validateStep2();
 }
 
-async function openModal() {
+// Aviso breve abajo de la pantalla
+function toast(text) {
+  let el = $("#site-toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "site-toast";
+    el.className = "site-toast";
+    el.setAttribute("role", "alert");
+    document.body.append(el);
+  }
+  el.textContent = text;
+  el.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => el.classList.remove("show"), 6000);
+}
+
+// Si la red tarda, no dejamos el formulario esperando: sin cuenta en 4 s, se abre como invitado
+const withTimeout = (promise, ms, fallback) =>
+  Promise.race([promise, new Promise((ok) => setTimeout(() => ok(fallback), ms))]);
+
+async function openModal(e) {
+  if (!event && loadFailed) {
+    const btn = e?.currentTarget;
+    if (btn) btn.setAttribute("aria-busy", "true");
+    await loadEvent();
+    if (btn) btn.removeAttribute("aria-busy");
+    if (!event) return toast(t("ev.unreachable"));
+  }
   if (!event) return;
   sheet.classList.remove("success");
-  me = await currentAccount();
+  me = await withTimeout(currentAccount(), 4000, null);
   showIdentity();
   setStep(1);
   modal.classList.add("open");
@@ -451,3 +483,4 @@ applyStatic();
 mountLangSwitch($("#lang"));
 showMyCardLink();
 loadEvent();
+window.NRC_READY = true; // el aviso de index.html sabe así que el formulario cargó

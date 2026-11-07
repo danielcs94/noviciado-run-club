@@ -39,6 +39,7 @@ export default {
   "ev.full": "Esgotado",
   "ev.none": "Vamos anunciar a próxima data muito em breve.",
   "ev.error": "Não foi possível carregar o evento",
+  "ev.unreachable": "Neste momento não conseguimos ligar ao clube. Verifica a tua ligação (experimenta os dados móveis ou outra rede Wi-Fi) e tenta de novo.",
   "ev.noTicket": "Não precisas de bilhete: quando chegares, diz o teu nome.",
   "ticket.eyebrow": "Entrada gratuita",
   "ticket.sub": "Grátis · vagas limitadas",

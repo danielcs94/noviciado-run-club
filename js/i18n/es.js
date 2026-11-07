@@ -43,6 +43,7 @@ export default {
   "ev.full": "Aforo completo",
   "ev.none": "Anunciaremos la próxima fecha muy pronto.",
   "ev.error": "No se pudo cargar el evento",
+  "ev.unreachable": "No conseguimos conectar con el club. Comprueba tu conexión (prueba con datos o con otra wifi) y vuelve a intentarlo.",
   "ev.noTicket": "No hace falta entrada: al llegar, di tu nombre.",
   "ticket.eyebrow": "Entrada gratuita",
   "ticket.sub": "Gratis · plazas limitadas",

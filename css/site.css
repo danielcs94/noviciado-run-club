@@ -628,6 +628,19 @@ a.btn-gold { text-decoration: none; display: inline-flex; align-items: center; j
   .topbar { padding-inline: 14px; }
   .topbar-right { gap: 6px; }
 }
+/* Móviles estrechos: «Plazas abiertas» y similares no pueden empujar el icono de cuenta fuera de la pantalla */
+@media (max-width: 430px) {
+  .topbar-right { min-width: 0; gap: 4px; }
+  .topbar .brand-name { letter-spacing: .2em; font-size: 12px; }
+}
+/* iPhone SE / mini (375 px): la marca se queda solo con el logo para que quepa el resto */
+@media (max-width: 380px) { .topbar .brand-name { display: none; } }
+@media (max-width: 430px) {
+  .topbar .lang-btn { padding: 8px 4px; }
+  .topbar-right .pill { min-width: 0; padding: 6px 10px; gap: 6px; font-size: 11px; letter-spacing: .07em; }
+  .topbar-right .pill { overflow: hidden; text-overflow: ellipsis; display: block; }
+  .topbar-right .pill::before { display: none; }
+}
 
 /* ---------- Árabe: de derecha a izquierda ---------- */
 [dir="rtl"] .ticker div { animation-direction: reverse; }
@@ -635,3 +648,15 @@ a.btn-gold { text-decoration: none; display: inline-flex; align-items: center; j
 [dir="rtl"] .lang-btn, [dir="rtl"] .my-card, [dir="rtl"] .pass-level { letter-spacing: 0; }
 [dir="rtl"] .account-data dd { text-align: left; }
 .pill { white-space: nowrap; }
+
+/* Aviso breve (p. ej. sin conexión con el club al tocar «Apúntate») */
+.site-toast {
+  position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 80;
+  width: min(440px, calc(100% - 32px)); transform: translate(-50%, 16px);
+  padding: 14px 18px; border-radius: 14px; border: 1px solid var(--line-strong);
+  background: rgba(20, 20, 22, .96); color: var(--text); font-size: 14px; line-height: 1.45; text-align: center;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .5);
+  opacity: 0; visibility: hidden; transition: opacity .25s, transform .25s, visibility 0s linear .25s;
+}
+.site-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .25s, transform .25s; }
+[data-open][aria-busy="true"] { opacity: .6; pointer-events: none; }
